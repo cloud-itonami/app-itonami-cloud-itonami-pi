@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-pi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiPi",
+  "ontologySha256": "bab111ea8da1225c09c1c9a9d7ae8208bb10d2ff098fc2db7153aaf8139eb64b",
+  "ontologyMetadataSha256": "76b96e20fb4ffea9b10e85983844531f2f84458c3df94f66ae4f6eff670a5cf7",
+  "sdkTreeSha256": "708a656217d811fcd95670f2f8f0e73ffc5fcafdd2e0403797d27eb78d372fcb",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "898a244d7c7dd4be9d992b372c92d76efaeb03392d475ef494518ebcf0561166"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "adf308f866bbe8c493c016fcca9c2cc8a124eeaaaa0e92cf186412e40a9da7a1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b74b42ef244e6c5a0a3ed83d9d5116854c09d7e6955021024a65ae73fd59c0ab"
+    },
+    {
+      "path": "sdk/ontology/actions/closeOperatorSession.ts",
+      "sha256": "3fdd1c209417fc5bcb1e294fb03055c10099ed6c13d203e6ecc6389e25a67477"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceGovernorDirective.ts",
+      "sha256": "055d056779e8cb92af2bd9715d1a54aeabece43f1f00658381874ef38bd5b7eb"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateAmlCase.ts",
+      "sha256": "3f8ef35abf021df7c986775ef4632819650efeb7051ba677e278a7ca1c029d54"
+    },
+    {
+      "path": "sdk/ontology/actions/openPaymentAccount.ts",
+      "sha256": "c5c100c7bfbf560ced2b4dda2cbe5ce73dc93c1d78f4ef5e86720257e60a65ff"
+    },
+    {
+      "path": "sdk/ontology/actions/renewRegulatoryLicense.ts",
+      "sha256": "280bc65f348f606a7382d3434222afdeff5224bd609a76295be5bcf5a4428918"
+    },
+    {
+      "path": "sdk/ontology/actions/settlePaymentTransaction.ts",
+      "sha256": "3c98749fa9bde647b594283800fd67fa0e13891fb64356ab5315efc51ba1926a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d02153d58f8040a7a676e2f787203e8da8afc72edc1a10092d59cec0eb2b0865"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9d188eea60d2290364417b69e33d03925851da425ea0d2cd9ec7e346ee2c69ed"
+    },
+    {
+      "path": "sdk/ontology/objects/AmlKycCase.ts",
+      "sha256": "d713e399cbd557568d7f21ae5db66702a606482d55a1fe477419fd71e3ab3ba4"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDirective.ts",
+      "sha256": "a5ecb2af4f65f7a97208554f7be6efcfe1cff2cce0ddcd31446efbca4a83510b"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorSession.ts",
+      "sha256": "f803d22a8f78376a600c6b143502de30a99b86e40b4ea99d1191deabda71c35f"
+    },
+    {
+      "path": "sdk/ontology/objects/PaymentAccount.ts",
+      "sha256": "c06c95a16e5bbe1644005b1a2c1a6171a271e82cf23885e400593ab837b41ae0"
+    },
+    {
+      "path": "sdk/ontology/objects/PaymentTransaction.ts",
+      "sha256": "97ee40d93e0b4f8171f87693c626c7986331674bbaf2afda4c20caf706cf5986"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryLicense.ts",
+      "sha256": "a4d3cf2462e6f7e893b80e59dd6132087411ea785ebc761de6ae62d17f673433"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
