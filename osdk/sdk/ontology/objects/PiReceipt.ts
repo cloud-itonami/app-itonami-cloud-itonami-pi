@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PaymentTransaction } from './PaymentTransaction.js';
-import type { OperatorSession } from './OperatorSession.js';
+import type { PiSchemeEntry } from './PiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AmlKycCase {
+export namespace PiReceipt {
   export type PropertyKeys =
-    | 'caseNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'evidenceChecklist'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'openedAt'
-    | 'riskLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly accessingSession: $SingleLinkAccessor<OperatorSession>;
-    readonly triggeringTransaction: $SingleLinkAccessor<PaymentTransaction>;
+    readonly schemeEntry: $SingleLinkAccessor<PiSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,18 +58,6 @@ export namespace AmlKycCase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceChecklist'
-     */
-    readonly evidenceChecklist: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace AmlKycCase {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace AmlKycCase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AmlKycCase, AmlKycCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<PiReceipt, PiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AmlKycCase.Props = keyof AmlKycCase.Props,
-  > = $Osdk.Instance<AmlKycCase, OPTIONS, K>;
+    K extends keyof PiReceipt.Props = keyof PiReceipt.Props,
+  > = $Osdk.Instance<PiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AmlKycCase.Props = keyof AmlKycCase.Props,
+    K extends keyof PiReceipt.Props = keyof PiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AmlKycCase extends $ObjectTypeDefinition {
+export interface PiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AmlKycCase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'PiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AmlKycCase.ObjectSet;
-    props: AmlKycCase.Props;
-    linksType: AmlKycCase.Links;
-    strictProps: AmlKycCase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AmlKycCase';
-    description: 'An anti-money-laundering or know-your-customer case opened for a customer or transaction requiring enhanced due diligence.';
-    displayName: 'AML/KYC Case';
+    objectSet: PiReceipt.ObjectSet;
+    props: PiReceipt.Props;
+    linksType: PiReceipt.Links;
+    strictProps: PiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'PiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for PI.';
+    displayName: 'PI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface AmlKycCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accessingSession: $ObjectMetadata.Link<OperatorSession, false>;
-      triggeringTransaction: $ObjectMetadata.Link<PaymentTransaction, false>;
+      schemeEntry: $ObjectMetadata.Link<PiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      caseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,18 +193,6 @@ export interface AmlKycCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceChecklist'
-       */
-      evidenceChecklist: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface AmlKycCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'ReceiptId'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface AmlKycCase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AmlKycCase';
+    rid: 'ri.PiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AmlKycCase = {
+export const PiReceipt = {
   type: 'object',
-  apiName: 'AmlKycCase',
+  apiName: 'PiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AmlKycCase',
+    rid: 'ri.PiReceipt',
   },
-} satisfies AmlKycCase & { internalDoNotUseMetadata: { rid: string } } as AmlKycCase;
+} satisfies PiReceipt & { internalDoNotUseMetadata: { rid: string } } as PiReceipt;

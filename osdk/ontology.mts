@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,323 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-pi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objPaymentAccount = defineObject({
-  apiName: "PaymentAccount",
-  displayName: "Payment Account",
-  pluralDisplayName: "Payment Accounts",
-  description: "A payment account held or serviced by the institution, identified by IBAN or internal reference.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objPiSchemeEntry = defineObject({
+  apiName: "PiSchemeEntry",
+  displayName: "PI Scheme Entry",
+  pluralDisplayName: "PI Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (PI).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    iban: str(),
-    accountType: str(),
-    currencyCode: str(),
-    openedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objPaymentTransaction = defineObject({
-  apiName: "PaymentTransaction",
-  displayName: "Payment Transaction",
-  pluralDisplayName: "Payment Transactions",
-  description: "A single payment execution event (credit transfer, direct debit, card payment) initiated through the institution.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objPiConceptNode = defineObject({
+  apiName: "PiConceptNode",
+  displayName: "PI Concept Node",
+  pluralDisplayName: "PI Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    transactionId: str(),
-    amount: dbl(),
-    currencyCode: str(),
-    initiatedAt: ts(),
-    status: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAmlKycCase = defineObject({
-  apiName: "AmlKycCase",
-  displayName: "AML/KYC Case",
-  pluralDisplayName: "AML/KYC Cases",
-  description: "An anti-money-laundering or know-your-customer case opened for a customer or transaction requiring enhanced due diligence.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objPiCrosswalkEdge = defineObject({
+  apiName: "PiCrosswalkEdge",
+  displayName: "PI Crosswalk Edge",
+  pluralDisplayName: "PI Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting PI concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    caseNumber: str(),
-    riskLevel: str(),
-    openedAt: ts(),
-    isResolved: bool(),
-    evidenceChecklist: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRegulatoryLicense = defineObject({
-  apiName: "RegulatoryLicense",
-  displayName: "Regulatory License",
-  pluralDisplayName: "Regulatory Licenses",
-  description: "A PSD2 Annex I license or authorization held by the institution (money remittance, PIS, AIS).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objPiReceipt = defineObject({
+  apiName: "PiReceipt",
+  displayName: "PI Yataverse Receipt",
+  pluralDisplayName: "PI Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for PI.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    licenseType: str(),
-    issuingAuthority: str(),
-    validFrom: ts(),
-    validUntil: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objGovernorDirective = defineObject({
-  apiName: "GovernorDirective",
-  displayName: "Governor Directive",
-  pluralDisplayName: "Governor Directives",
-  description: "A governance directive issued by the PIGovernor to constrain or guide PaymentOps-LLM operations.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    directiveCode: str(),
-    severity: str(),
-    issuedAt: ts(),
-    isEnforced: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objOperatorSession = defineObject({
-  apiName: "OperatorSession",
-  displayName: "Operator Session",
-  pluralDisplayName: "Operator Sessions",
-  description: "A logged-in session of a licensed operator interacting with the PaymentOps-LLM console.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    operatorId: str(),
-    startedAt: ts(),
-    lastActiveAt: ts(),
-    sessionDurationSeconds: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkAccountHasTransactions = defineLink({
-  apiName: "accountHasTransactions",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objPaymentAccount,
+    object: objPiSchemeEntry,
     metadata: {
-      apiName: "transactions",
-      displayName: "transactions",
-      pluralDisplayName: "transactions",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPaymentTransaction,
+    object: objPiConceptNode,
     metadata: {
-      apiName: "account",
-      displayName: "account",
-      pluralDisplayName: "account",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkTransactionTriggersAmlCase = defineLink({
-  apiName: "transactionTriggersAmlCase",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objPaymentTransaction,
+    object: objPiConceptNode,
     metadata: {
-      apiName: "amlCases",
-      displayName: "amlCases",
-      pluralDisplayName: "amlCases",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAmlKycCase,
+    object: objPiCrosswalkEdge,
     metadata: {
-      apiName: "triggeringTransaction",
-      displayName: "triggeringTransaction",
-      pluralDisplayName: "triggeringTransaction",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkLicenseCoversAccount = defineLink({
-  apiName: "licenseCoversAccount",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objRegulatoryLicense,
+    object: objPiSchemeEntry,
     metadata: {
-      apiName: "coveredAccounts",
-      displayName: "coveredAccounts",
-      pluralDisplayName: "coveredAccounts",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPaymentAccount,
+    object: objPiReceipt,
     metadata: {
-      apiName: "governingLicense",
-      displayName: "governingLicense",
-      pluralDisplayName: "governingLicense",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkGovernorIssuesDirective = defineLink({
-  apiName: "governorIssuesDirective",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "piToRepositoryAnchor",
   one: {
-    object: objRegulatoryLicense,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "directives",
-      displayName: "directives",
-      pluralDisplayName: "directives",
+      apiName: "piGovernedRecords",
+      displayName: "piGovernedRecords",
+      pluralDisplayName: "piGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernorDirective,
+    object: objPiSchemeEntry,
     metadata: {
-      apiName: "governingLicense",
-      displayName: "governingLicense",
-      pluralDisplayName: "governingLicense",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkOperatorAccessesSession = defineLink({
-  apiName: "operatorAccessesSession",
+export const linkToCanonicalParent = defineLink({
+  apiName: "piToCanonicalParent",
   one: {
-    object: objOperatorSession,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "reviewedCases",
-      displayName: "reviewedCases",
-      pluralDisplayName: "reviewedCases",
+      apiName: "piSchemeItems",
+      displayName: "piSchemeItems",
+      pluralDisplayName: "piSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAmlKycCase,
+    object: objPiSchemeEntry,
     metadata: {
-      apiName: "accessingSession",
-      displayName: "accessingSession",
-      pluralDisplayName: "accessingSession",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionOpenPaymentAccount = defineCreateObjectAction({
-  objectType: objPaymentAccount,
-  apiName: "open-payment-account",
-  displayName: "Open Payment Account",
-  description: "Opens a new payment account record with IBAN validation and initial KYC screening.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objPiSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm PI scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    iban: reqStr(),
-    accountType: reqStr(),
-    currencyCode: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,17 +363,17 @@ export const actionOpenPaymentAccount = defineCreateObjectAction({
   },
 });
 
-export const actionSettlePaymentTransaction = defineCreateObjectAction({
-  objectType: objPaymentTransaction,
-  apiName: "settle-payment-transaction",
-  displayName: "Settle Payment Transaction",
-  description: "Marks a payment transaction as settled after successful clearing and reconciliation.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objPiConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a PI concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    transactionId: reqStr(),
-    amount: reqDbl(),
-    currencyCode: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,74 +382,17 @@ export const actionSettlePaymentTransaction = defineCreateObjectAction({
   },
 });
 
-export const actionEscalateAmlCase = defineCreateObjectAction({
-  objectType: objAmlKycCase,
-  apiName: "escalate-aml-case",
-  displayName: "Escalate AML/KYC Case",
-  description: "Escalates an AML/KYC case to a higher risk level and notifies the compliance officer.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objPiCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from PI.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    caseNumber: reqStr(),
-    riskLevel: reqStr(),
-    openedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRenewRegulatoryLicense = defineCreateObjectAction({
-  objectType: objRegulatoryLicense,
-  apiName: "renew-regulatory-license",
-  displayName: "Renew Regulatory License",
-  description: "Extends the validity period of a regulatory license and triggers re-verification.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    licenseType: reqStr(),
-    issuingAuthority: reqStr(),
-    validFrom: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEnforceGovernorDirective = defineCreateObjectAction({
-  objectType: objGovernorDirective,
-  apiName: "enforce-governor-directive",
-  displayName: "Enforce Governor Directive",
-  description: "Activates enforcement of a governor directive against PaymentOps-LLM operations.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    directiveCode: reqStr(),
-    severity: reqStr(),
-    issuedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCloseOperatorSession = defineCreateObjectAction({
-  objectType: objOperatorSession,
-  apiName: "close-operator-session",
-  displayName: "Close Operator Session",
-  description: "Terminates an operator session and records the final activity timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    operatorId: reqStr(),
-    startedAt: reqTs(),
-    lastActiveAt: reqTs(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
