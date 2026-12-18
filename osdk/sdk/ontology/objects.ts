@@ -1,6 +1,6 @@
-export { AmlKycCase } from './objects/AmlKycCase.js';
-export { GovernorDirective } from './objects/GovernorDirective.js';
-export { OperatorSession } from './objects/OperatorSession.js';
-export { PaymentAccount } from './objects/PaymentAccount.js';
-export { PaymentTransaction } from './objects/PaymentTransaction.js';
-export { RegulatoryLicense } from './objects/RegulatoryLicense.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
+export { PiConceptNode } from './objects/PiConceptNode.js';
+export { PiCrosswalkEdge } from './objects/PiCrosswalkEdge.js';
+export { PiReceipt } from './objects/PiReceipt.js';
+export { PiSchemeEntry } from './objects/PiSchemeEntry.js';
